@@ -5,7 +5,6 @@ struct BiList {
   T val;
   BiList<T>* next;
   BiList<T>* prev;
-  void clear
 };
 
 
@@ -19,7 +18,8 @@ BiList<T>* add(BiList<T>* prev, BiList<T>* next, const T& v) {
     next->prev = new_element;
   }
   if (!prev) {
-    new_element->prev = new BiList<T>{next, nullptr};
+    BiList<T>* null_element = new BiList<T>{T{}, next, nullptr};
+    new_element->prev = null_element;
   }
   return new_element;
 }
@@ -32,7 +32,7 @@ size_t size(BiList<T>* h) {
     c+=h->val ? 1 : 0;
     h=h->next;
   }
-  return c;
+  return c-1;
 }
 
 template< class T >
@@ -41,13 +41,13 @@ void clear(BiList<T>* h) {
   h=h->next;
   while(h) {
     BiList<T>* n = h->next;
-    delete h->val; delete h;
+    delete h;
     h = n;
   }
   h = start->prev;
   while(h) {
     BiList<T>* n = h->prev;
-    delete h->val; delete h;
+    delete h;
     h = n;
   }
 }
@@ -74,3 +74,17 @@ F traverse(F f, BiList<T>* h, BiList<T>* t) {
   return f;
 }
 
+int main() {
+  int* mass = new int[100];
+  for(size_t i=0;i<100;i++) {
+    mass[i] = i;
+  }
+  BiList<int>* nil = nullptr;
+  BiList<int>* h = add(nil, nil, mass[0]);
+  for (size_t i=1;i<100;i++) {
+    BiList<int>* n = add(h, nil, mass[i]);
+    h=n;
+  }
+  clear(h);
+  delete[] mass;
+}
