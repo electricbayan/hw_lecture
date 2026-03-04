@@ -28,11 +28,17 @@ BiList<T>* add(BiList<T>* prev, BiList<T>* next, const T& v) {
 template< class T >
 size_t size(BiList<T>* h) {
   size_t c = 0;
+  BiList<T>* start = h;
   while(h) {
     c+=h->val ? 1 : 0;
     h=h->next;
   }
-  return c-1;
+  h = start->prev;
+  while(h) {
+    c+=h->val ? 1 : 0;
+    h=h->prev;
+  }
+  return c;
 }
 
 template< class T >
